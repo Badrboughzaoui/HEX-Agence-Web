@@ -1,0 +1,235 @@
+/* CSS: Les styles sont basés sur votre code original (design moderne et responsive) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.header {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.header h1 {
+    color: #2c3e50;
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #7f8c8d;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 28px;
+}
+
+.input-container {
+    display: flex;
+    gap: 8px;
+}
+
+/* Style pour le message d'erreur customisé (Boîtes de dialogue) */
+#errorMessage {
+    color: #e74c3c;
+    font-size: 12px;
+    margin-top: 5px;
+    text-align: left;
+    opacity: 0; 
+    transition: opacity 0.3s ease;
+    height: 1.5em; 
+    line-height: 1.5em;
+}
+
+#errorMessage.visible {
+    opacity: 1; 
+}
+
+#taskInput {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid #e8eef5;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    color: #2c3e50;
+}
+
+#taskInput:focus {
+    outline: none;
+    border-color: #5dade2;
+    box-shadow: 0 0 0 3px rgba(93, 173, 226, 0.1);
+}
+
+#addBtn {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #5dade2 0%, #3498db 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+}
+
+#addBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(93, 173, 226, 0.4);
+}
+
+.task-list {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent;
+}
+
+.task-item:hover {
+    background: #eef2f7;
+    border-left-color: #5dade2;
+    transform: translateX(4px);
+}
+
+.task-item.done {
+    background: #f0f8ff;
+    opacity: 0.6;
+}
+
+.task-item.done .task-text {
+    text-decoration: line-through;
+    color: #95a5a6;
+}
+
+.task-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #d4d4d8;
+    border-radius: 50%;
+    background: white;
+    transition: all 0.2s ease;
+    pointer-events: none;
+}
+
+.task-item.done .task-checkbox {
+    background: #5dade2;
+    border-color: #5dade2;
+    box-shadow: inset 0 0 0 2px white;
+}
+
+.task-text {
+    flex: 1;
+    color: #2c3e50;
+    font-size: 15px;
+    word-break: break-word;
+    transition: all 0.2s ease;
+}
+
+.delete-btn {
+    padding: 6px 10px;
+    background: #fff5f7;
+    color: #e74c3c;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.delete-btn:hover {
+    background: #e74c3c;
+    color: white;
+    transform: scale(1.1);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #95a5a6;
+}
+
+.empty-state-icon {
+    font-size: 48px;
+    margin-bottom: 12px;
+    opacity: 0.5;
+}
+
+.empty-state-text {
+    font-size: 14px;
+    letter-spacing: 0.3px;
+}
+
+.task-count {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid #ecf0f1;
+    font-size: 13px;
+    color: #7f8c8d;
+    text-align: center;
+}
+
+.stat {
+    flex: 1;
+}
+
+.stat-number {
+    font-size: 20px;
+    font-weight: 600;
+    color: #5dade2;
+    display: block;
+    margin-bottom: 4px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 24px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+}

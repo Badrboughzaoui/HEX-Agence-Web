@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AdBoost - Services de Publicité en Ligne</title>
+    <style>
+        /* Import de police */
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap');
+
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        button {
+            cursor: pointer;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0A2463;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        .nav-links a {
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #FF9900;
+        }
+
+        /* Sections communes */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(135deg, #0A2463, #1a3a6e);
+            color: white;
+            padding-top: 6rem;
+        }
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        #hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+        }
+        .btn {
+            background-color: #FF9900;
+            color: #0A2463;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: background-color 0.3s, transform 0.3s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .btn:hover {
+            background-color: #e68a00;
+            transform: translateY(-2px);
+        }
+
+        /* Services Section */
+        #services {
+            background-color: #fff;
+        }
+        #services h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #0A2463;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+        .card {
+            background-color: #f8f9fa;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* STYLE POUR LES NOUVELLES IMAGES */
+        .service-icon {
+            /* Kbir chwiya 80px */
+            width: 300px; 
+            height: 150px; 
+            /* 7ayyadna l'border-radius bach ykoun mraffa3 f7al l'card */
+            object-fit: cover; 
+            margin-bottom: 1.5rem; 
+            /* Border 3rid b'loun Accent */
+            border: 4px solid #FF9900; 
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            color: #0A2463;
+            font-size: 1.5rem;
+        }
+
+        /* Why Choose Us Section */
+        #why-choose-us {
+            background-color: #e9ecef;
+        }
+        #why-choose-us h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #0A2463;
+        }
+        .advantages {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            width: 100%;
+        }
+        .advantage {
+            background-color: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .advantage:hover {
+            transform: translateY(-3px);
+        }
+        .advantage h3 {
+            margin-bottom: 0.5rem;
+            color: #0A2463;
+            font-size: 1.3rem;
+        }
+        .advantage .icon {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Contact Section */
+        #contact {
+            background-color: #fff;
+        }
+        #contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #0A2463;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            max-width: 500px;
+            width: 100%;
+            transition: opacity 0.5s;
+        }
+        input, textarea {
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Roboto', sans-serif;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .error {
+            color: red;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0A2463;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .social-links a {
+            color: #FF9900;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+        .social-links a:hover {
+            color: #e68a00;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+            }
+            .nav-links {
+                margin-top: 1rem;
+            }
+            .nav-links li {
+                margin-left: 1rem;
+            }
+            #hero h1 {
+                font-size: 2.5rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .advantages {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">AdBoost</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Accueil</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why-choose-us">Pourquoi Nous</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero" class="container">
+        <h1>Boostez Votre Visibilité en Ligne</h1>
+        <p>Des campagnes publicitaires efficaces sur Google, les réseaux sociaux et plus encore. Obtenez un devis gratuit dès aujourd'hui et transformez votre présence digitale !</p>
+        <button class="btn" onclick="scrollToSection('contact')">Demander un Devis</button>
+    </section>
+
+    <section id="services" class="container">
+        <h2>Nos Services</h2>
+        <div class="services-grid">
+            <div class="card">
+                <img src="Social-Media-Campagnes-1080x675-1.jpg" alt="Icône Publicité Google" class="service-icon">
+                <h3>Publicité Google</h3>
+                <p>Optimisez vos campagnes Google Ads pour atteindre votre audience cible avec précision et maximiser votre ROI. Notre équipe d'experts analyse les données en temps réel, ajuste les enchères automatiquement et crée des annonces personnalisées qui convertissent. Avec des stratégies éprouvées, nous vous aidons à dominer les résultats de recherche et à attirer des clients qualifiés directement vers votre site web.</p>
+            </div>
+            <div class="card">
+                <img src="images 2.jpg" alt="Icône Social Media" class="service-icon">
+                <h3>Campagnes Social Media</h3>
+                <p>Créez des annonces engageantes sur Facebook, Instagram et autres plateformes pour accroître votre présence sociale. Nous concevons des visuels accrocheurs, des vidéos dynamiques et des ciblages avancés pour toucher les bonnes personnes au bon moment. Nos campagnes génèrent des interactions élevées, augmentent vos followers et transforment les likes en ventes réelles.</p>
+            </div>
+            <div class="card">
+                <img src="images.jpg" alt="Icône Vidéo Marketing" class="service-icon">
+                <h3>Vidéo Marketing</h3>
+                <p>Produisez et diffusez des vidéos publicitaires percutantes pour captiver vos clients et renforcer votre marque. De la conception à la diffusion sur YouTube, TikTok et autres, nous créons des contenus narratifs qui racontent votre histoire. Avec des techniques de montage professionnel et des appels à l'action optimisés, vos vidéos deviennent virales et boostent votre notoriété.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-choose-us" class="container">
+        <h2>Pourquoi Nous Choisir ?</h2>
+        <div class="advantages">
+            <div class="advantage">
+                <span class="icon">🏆</span><h3>Expertise Prouvée</h3>
+                <p>Plus de 10 ans d'expérience dans la publicité digitale, avec des résultats mesurables pour nos clients. Nous avons aidé des centaines d'entreprises à atteindre leurs objectifs grâce à des stratégies innovantes et des analyses approfondies.</p>
+            </div>
+            <div class="advantage">
+                <span class="icon">🤝</span><h3>Approche Personnalisée</h3>
+                <p>Chaque campagne est adaptée à vos besoins spécifiques pour garantir un succès optimal. Nous travaillons en étroite collaboration avec vous pour comprendre votre vision et créer des solutions sur mesure qui s'alignent parfaitement avec vos valeurs.</p>
+            </div>
+            <div class="advantage">
+                <span class="icon">📞</span><h3>Support Continu</h3>
+                <p>Nous vous accompagnons tout au long du processus, de la stratégie à l'analyse des performances. Notre équipe est disponible pour des rapports réguliers, des ajustements en cours de route et un support technique 24/7 pour assurer votre tranquillité d'esprit.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Contactez-Nous</h2>
+        <form id="contact-form">
+            <input type="text" id="name" placeholder="Votre Nom" required>
+            <div class="error" id="name-error">Veuillez entrer votre nom.</div>
+            <input type="email" id="email" placeholder="Votre Email" required>
+            <div class="error" id="email-error">Veuillez entrer une adresse email valide.</div>
+            <textarea id="message" placeholder="Votre Message" required></textarea>
+            <div class="error" id="message-error">Veuillez entrer un message.</div>
+            <button type="submit" class="btn">Envoyer</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 AdBoost. Tous droits réservés.</p>
+        <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+            <a href="#">LinkedIn</a>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth Scrolling
+        document.querySelectorAll('.nav-links a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Fonction pour le bouton du hero
+        function scrollToSection(sectionId) {
+            const targetSection = document.getElementById(sectionId);
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Form Validation 
+        const form = document.getElementById('contact-form');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const messageInput = document.getElementById('message');
+        const nameError = document.getElementById('name-error');
+        const emailError = document.getElementById('email-error');
+        const messageError = document.getElementById('message-error');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let isValid = true;
+
+            // Masquer les erreurs précédentes
+            nameError.style.display = 'none';
+            emailError.style.display = 'none';
+            messageError.style.display = 'none';
+
+            // Vérifier le nom
+            if (!nameInput.value.trim()) {
+                nameError.style.display = 'block';
+                isValid = false;
+            }
+
+            // Vérifier l'email
+            const emailValue = emailInput.value.trim();
+            if (!emailValue || !emailValue.includes('@') || emailValue.length < 5) { // Une validation plus stricte
+                emailError.style.display = 'block';
+                isValid = false;
+            }
+
+            // Vérifier le message
+            if (!messageInput.value.trim()) {
+                messageError.style.display = 'block';
+                isValid = false;
+            }
+
+            if (isValid) {
+                // Animation de succès
+                form.style.opacity = '0.5';
+                setTimeout(() => {
+                    alert('Formulaire soumis avec succès ! (Simulation)');
+                    form.style.opacity = '1';
+                    form.reset();
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html>

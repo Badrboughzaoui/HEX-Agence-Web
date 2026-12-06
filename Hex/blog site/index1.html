@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PULSE.dev — Tech, Engineering & Design Journal</title>
+    <link rel="stylesheet" href="styles1.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Reading Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container nav-wrapper">
+            <a href="#home" class="brand">
+                <span class="brand-dot"></span>PULSE<span>.dev</span>
+            </a>
+
+            <nav class="nav" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#articles" class="nav-link">Articles</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="saved-btn" id="openSavedBtn" title="Saved Articles">
+                    <i class="far fa-bookmark"></i>
+                    <span id="savedCount">0</span>
+                </button>
+                <a href="../index.html" class="portfolio-link">
+                    <i class="fas fa-arrow-left"></i> Portfolio
+                </a>
+                <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero & Featured Story -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-top">
+                <span class="pill-badge"><i class="fas fa-bolt"></i> Modern Software & Digital Craft</span>
+                <h1>Insights for Builders, Designers & <span>Web Engineers</span></h1>
+                <p>Deep-dive tutorials, system architecture notes, and UI engineering practices curated for modern web creators.</p>
+
+                <!-- Search & Filters -->
+                <div class="controls-bar">
+                    <div class="search-field">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Search tutorials, architecture, UI/UX, AI...">
+                    </div>
+                    <div class="filter-pills" id="filterPills">
+                        <button class="pill active" data-cat="all">All</button>
+                        <button class="pill" data-cat="Engineering">Engineering</button>
+                        <button class="pill" data-cat="UI/UX">UI/UX</button>
+                        <button class="pill" data-cat="AI & Cloud">AI & Cloud</button>
+                        <button class="pill" data-cat="Performance">Performance</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Banner Card -->
+            <div class="featured-banner">
+                <div class="featured-img">
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=85" alt="Full Stack Architecture">
+                    <span class="featured-label">Featured Story</span>
+                </div>
+                <div class="featured-body">
+                    <div class="meta-row">
+                        <span class="cat-badge">Engineering</span>
+                        <span><i class="far fa-calendar-alt"></i> Nov 30, 2026</span>
+                        <span><i class="far fa-clock"></i> 6 min read</span>
+                    </div>
+                    <h2>Architecting Scalable Front-End Systems with Clean CSS Grid & Vanilla JS</h2>
+                    <p>Discover how modern web studios structure modular stylesheets, zero-dependency DOM interactions, and fluid responsive grids without bloating bundle sizes.</p>
+                    <div class="featured-footer">
+                        <div class="author-chip">
+                            <div class="author-avatar">BB</div>
+                            <div>
+                                <strong>Badr Boughzaoui</strong>
+                                <span>Full-Stack Developer</span>
+                            </div>
+                        </div>
+                        <button class="primary-btn open-article" data-id="0">
+                            Read Story <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles Grid -->
+    <section class="articles-section" id="articles">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2>Latest Publications</h2>
+                    <p>Explore our curated technical guides and case studies</p>
+                </div>
+                <span class="results-counter" id="resultsCounter">Showing 4 articles</span>
+            </div>
+
+            <div class="articles-grid" id="articlesGrid">
+
+                <!-- Article 1 -->
+                <article class="article-card" data-cat="UI/UX" data-id="1">
+                    <div class="card-thumb">
+                        <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=800&q=80" alt="UI Design Systems">
+                        <button class="bookmark-icon" data-id="1" title="Save Article"><i class="far fa-bookmark"></i></button>
+                    </div>
+                    <div class="card-inner">
+                        <div class="meta-row">
+                            <span class="cat-badge">UI/UX</span>
+                            <span>5 min read</span>
+                        </div>
+                        <h3>Building Cohesive Dark-Mode Design Systems</h3>
+                        <p>How to balance layered slate surfaces, emerald accents, and readable typography for effortless eye comfort.</p>
+                        <div class="card-bottom">
+                            <span class="date-text">Nov 26, 2026</span>
+                            <button class="text-btn open-article" data-id="1">Read Article <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 2 -->
+                <article class="article-card" data-cat="AI & Cloud" data-id="2">
+                    <div class="card-thumb">
+                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80" alt="AI Workflows">
+                        <button class="bookmark-icon" data-id="2" title="Save Article"><i class="far fa-bookmark"></i></button>
+                    </div>
+                    <div class="card-inner">
+                        <div class="meta-row">
+                            <span class="cat-badge">AI & Cloud</span>
+                            <span>4 min read</span>
+                        </div>
+                        <h3>Automating Developer Workflows with AI Agents</h3>
+                        <p>Practical ways to integrate intelligent code reviews, automated documentation, and rapid UI prototyping.</p>
+                        <div class="card-bottom">
+                            <span class="date-text">Nov 21, 2026</span>
+                            <button class="text-btn open-article" data-id="2">Read Article <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 3 -->
+                <article class="article-card" data-cat="Engineering" data-id="3">
+                    <div class="card-thumb">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" alt="JavaScript Security">
+                        <button class="bookmark-icon" data-id="3" title="Save Article"><i class="far fa-bookmark"></i></button>
+                    </div>
+                    <div class="card-inner">
+                        <div class="meta-row">
+                            <span class="cat-badge">Engineering</span>
+                            <span>7 min read</span>
+                        </div>
+                        <h3>Client-Side Form Security & Regex Validation</h3>
+                        <p>Implementing rock-solid input sanitization, real-time feedback states, and accessible error handling in JS.</p>
+                        <div class="card-bottom">
+                            <span class="date-text">Nov 15, 2026</span>
+                            <button class="text-btn open-article" data-id="3">Read Article <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Article 4 -->
+                <article class="article-card" data-cat="Performance" data-id="4">
+                    <div class="card-thumb">
+                        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Web Performance">
+                        <button class="bookmark-icon" data-id="4" title="Save Article"><i class="far fa-bookmark"></i></button>
+                    </div>
+                    <div class="card-inner">
+                        <div class="meta-row">
+                            <span class="cat-badge">Performance</span>
+                            <span>4 min read</span>
+                        </div>
+                        <h3>Zero-Lag Web Pages: Asset & Layout Optimization</h3>
+                        <p>Eliminating layout shifts, optimizing high-DPI imagery, and structuring clean multi-project repositories.</p>
+                        <div class="card-bottom">
+                            <span class="date-text">Nov 09, 2026</span>
+                            <button class="text-btn open-article" data-id="4">Read Article <i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No matching articles found</h3>
+                <p>Try clearing your search keyword or switching back to "All" categories.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container about-grid">
+            <div class="about-text">
+                <span class="pill-badge">About the Publication</span>
+                <h2>Built for Clarity, Speed & Real-World Engineering</h2>
+                <p><strong>PULSE.dev</strong> is an independent technical journal founded by <strong>Badr Boughzaoui</strong> at the Faculty of Sciences Semlalia (FSSM), Marrakech. Every article is crafted to bridge academic computer science fundamentals with modern production web development.</p>
+                <div class="metrics-row">
+                    <div class="metric-box">
+                        <strong>50K+</strong>
+                        <span>Monthly Readers</span>
+                    </div>
+                    <div class="metric-box">
+                        <strong>100%</strong>
+                        <span>Practical Code</span>
+                    </div>
+                    <div class="metric-box">
+                        <strong>Zero</strong>
+                        <span>Bloatware</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="newsletter-card">
+                <div class="newsletter-icon"><i class="fas fa-paper-plane"></i></div>
+                <h3>Weekly Engineering Digest</h3>
+                <p>Join developers receiving concise front-end tips, UI templates, and architecture notes every Sunday.</p>
+                <form id="newsletterForm" novalidate>
+                    <input type="email" id="newsletterEmail" placeholder="you@company.com" required>
+                    <button type="submit" class="primary-btn full-width">Subscribe Now</button>
+                </form>
+                <p class="feedback-msg" id="newsletterFeedback"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container contact-wrapper">
+            <div class="contact-info">
+                <span class="pill-badge">Contact & Pitch</span>
+                <h2>Have a Question or Article Idea?</h2>
+                <p>Reach out for technical collaborations, guest posts, or custom web development inquiries.</p>
+                <ul class="contact-details">
+                    <li><i class="fas fa-map-marker-alt"></i> Marrakech, Morocco (FSSM)</li>
+                    <li><i class="fas fa-envelope"></i> editorial@pulsedev.io</li>
+                    <li><i class="fas fa-globe"></i> Part of HEX Web Agency Portfolio</li>
+                </ul>
+            </div>
+
+            <form class="contact-form-box" id="contactForm" novalidate>
+                <div class="input-group">
+                    <label for="cName">Full Name</label>
+                    <input type="text" id="cName" placeholder="e.g. Sara Bennani" required>
+                </div>
+                <div class="input-group">
+                    <label for="cEmail">Email Address</label>
+                    <input type="email" id="cEmail" placeholder="sara@example.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="cMessage">Your Message</label>
+                    <textarea id="cMessage" rows="4" placeholder="Write your message or topic idea..." required></textarea>
+                </div>
+                <button type="submit" class="primary-btn full-width">Send Message <i class="fas fa-paper-plane"></i></button>
+                <p class="feedback-msg" id="contactFeedback"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-flex">
+            <div class="footer-brand">
+                <strong>PULSE<span>.dev</span></strong>
+                <p>© 2026 Badr Boughzaoui. All rights reserved.</p>
+            </div>
+            <div class="footer-nav">
+                <a href="#home">Home</a>
+                <a href="#articles">Articles</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Reader Modal -->
+    <div class="modal-backdrop" id="readerModal">
+        <div class="modal-dialog">
+            <button class="modal-close" id="closeReader">&times;</button>
+            <div class="modal-header-meta">
+                <span class="cat-badge" id="mCategory">Engineering</span>
+                <span id="mDate">Nov 30, 2026 • 6 min read</span>
+            </div>
+            <h2 id="mTitle">Article Title</h2>
+            <img id="mImage" src="" alt="Article Cover">
+            <div class="modal-article-body" id="mBody"></div>
+        </div>
+    </div>
+
+    <!-- Saved Bookmarks Drawer Modal -->
+    <div class="modal-backdrop" id="savedModal">
+        <div class="modal-dialog saved-dialog">
+            <button class="modal-close" id="closeSaved">&times;</button>
+            <h2><i class="fas fa-bookmark"></i> Saved Reading List</h2>
+            <p class="saved-sub">Articles you bookmarked for later reading:</p>
+            <div id="savedListContainer" class="saved-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
